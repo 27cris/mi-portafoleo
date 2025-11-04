@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portafolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <!-- Navegación con Bootstrap -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand logo" href="#">Mi Portafolio</a>
+        
+        <!-- Botón hamburguesa de Bootstrap -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <!-- Menú colapsable -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#inicio">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#sobre-mi">Sobre Mí</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#habilidades">Habilidades</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contacto">Contacto</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>
+            Hola, soy <span class="highlight">Cristian Camilo Ordoñez</span>
+          </h1>
+          <h2>Aprendiz en Analista y Desarrollador de Software En busca de una empresa que me quiera patrocinar en mi Camino laboral</h2>
+          <p>Creando soluciones innovadoras con código limpio y eficiente</p>
+          <div class="hero-buttons">
+            <a href="#contacto" class="btn btn-secondary">Contactar</a>
+            <a href="./-Cristian Camilo Ordoñez Ipia.pdf" download="Hoja_de_vida_Cristian_ipia.pdf" class="btn btn-primary">
+              <i class="fa fa-download"></i> Descargar CV
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre Mí -->
+    <section id="sobre-mi" class="sobre-mi">
+      <div class="container">
+        <h2 class="section-title">Sobre Mí</h2>
+
+        <div class="sobre-mi-content">
+          <div class="sobre-mi-imagen">
+            <img src="img/image.png" alt="Foto de perfil" />
+          </div>
+
+          <div class="sobre-mi-texto">
+            <h3>Aprendiz en Análisis y Desarrollo de Software</h3>
+            <p>
+              con conocimientos en desarrollo web, análisis de datos y metodologías ágiles. Me caracterizo por mi pensamiento lógico, aprendizaje rápido y capacidad para trabajar en equipo.
+            </p>
+            <p>
+              Apasionado por el desarrollo de soluciones tecnológicas eficientes, con interés en áreas como frontend, análisis de requerimientos, bases de datos y automatización de procesos. Busco una oportunidad para aplicar mis conocimientos y seguir creciendo profesionalmente en el sector tecnológico.
+            </p>
+
+            <div class="datos-personales">
+              <div class="dato"><strong>Ubicación:</strong> Piendamó, Cauca - Colombia</div>
+              <div class="dato"><strong>Disponibilidad:</strong> Tiempo completo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades" class="habilidades">
+      <div class="container">
+        <h2 class="section-title">Habilidades Técnicas</h2>
+
+        <div class="habilidades-grid">
+          <!-- Frontend -->
+          <div class="habilidad-card">
+            <div class="icono">💻</div>
+            <h3>Frontend</h3>
+            <ul>
+              <li>HTML5 & CSS3</li>
+              <li>JavaScript</li>
+              <li>React.js</li>
+              <li>Tailwind CSS</li>
+              <li>Figma (Diseño UI/UX)</li>
+            </ul>
+          </div>
+
+          <!-- Backend -->
+          <div class="habilidad-card">
+            <div class="icono">⚙️</div>
+            <h3>Backend</h3>
+            <ul>
+              <li>Node.js</li>
+              <li>APIs REST</li>
+              <li>Postman</li>
+            </ul>
+          </div>
+
+          <!-- Bases de Datos -->
+          <div class="habilidad-card">
+            <div class="icono">🗄️</div>
+            <h3>Bases de Datos</h3>
+            <ul>
+              <li>MySQL</li>
+              <li>PostgreSQL</li>
+              <li>MongoDB</li>
+              <li>Firebase</li>
+              <li>Power BI (Análisis de datos)</li>
+            </ul>
+          </div>
+
+          <!-- Herramientas y Mobile -->
+          <div class="habilidad-card">
+            <div class="icono">🛠️</div>
+            <h3>Herramientas & Mobile</h3>
+            <ul>
+              <li>Android Studio</li>
+              <li>Git & GitHub</li>
+              <li>Docker</li>
+              <li>VS Code</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contacto">
+      <div class="container">
+        <h2 class="section-title">Contáctame</h2>
+        <div class="contacto-content">
+          <div class="contacto-info">
+            <h3>¿Hablamos?</h3>
+            <p>
+              Estoy disponible para nuevos proyectos y oportunidades. No dudes en contactarme.
+            </p>
+            
+            <div class="info-item">
+              <strong>📍 Ubicación:</strong>
+              <p>Popayan, cauca, colombia</p>
+            </div>
+            <div class="redes-sociales">
+              <a href="https://github.com/27cris" class="red-social">GitHub</a>
+              <a href="https://www.linkedin.com/in/cristian-camilo-ordo%C3%B1ez-ipia-80bb5b362/" class="red-social">LinkedIn</a>
+              <a href="mailto:ordonezipiac@gmail.com?subject=consulta&body=hola,%20quisiera%20más&20informacion." class="red-social">Gmail</a>
+              <a href="https://wa.me/573508669446" class="red-social">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bootstrap JS Bundle (incluye Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
