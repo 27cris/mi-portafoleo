@@ -1,179 +1,327 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portafolio</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <!-- Font Awesome para iconos -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
-    <!-- CSS personalizado -->
-    <link rel="stylesheet" href="/css/styles.css" />
-  </head>
-  <body>
-    <!-- Navegación con Bootstrap -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-      <div class="container">
-        <a class="navbar-brand logo" href="#">Mi Portafolio</a>
-        
-        <!-- Botón hamburguesa de Bootstrap -->
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        
-        <!-- Menú colapsable -->
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-              <a class="nav-link" href="#inicio">Inicio</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#sobre-mi">Sobre Mí</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#habilidades">Habilidades</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contacto">Contacto</a>
-            </li>
-          </ul>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome para iconos -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <!-- CSS personalizado -->
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<style>/* Variables para colores (puedes ajustarlas a tu paleta) */
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --primary-color: #3b82f6; /* Azul moderno */
+  --primary-light: #eff6ff;
+  --border-color: #e2e8f0;
+}
+
+.habilidades {
+  padding: 4rem 1rem;
+  background-color: var(--bg-color);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.2rem;
+  color: var(--text-main);
+  margin-bottom: 3rem;
+  font-weight: 700;
+}
+
+.habilidades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.habilidad-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+/* Efecto al pasar el mouse */
+.habilidad-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary-color);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  border-radius: 10px;
+  margin-bottom: 1.2rem;
+}
+
+.habilidad-card h3 {
+  font-size: 1.25rem;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tag {
+  background-color: var(--bg-color);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.habilidad-card:hover .tag {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  border-color: var(--primary-light);
+}
+
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* Espacio entre el ícono y el texto */
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.tag-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+</style>
+
+<!-- contenido principal -->
+<body>
+  <!-- Navegación con Bootstrap -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand logo" href="#">Mi Portafolio</a>
+
+      <!-- Botón hamburguesa de Bootstrap -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menú colapsable -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#inicio">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#sobre-mi">Sobre Mí</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#habilidades">Habilidades</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contacto">Contacto</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sección Hero -->
+  <section id="inicio" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>
+          Hola, soy <span class="highlight">Cristian Camilo Ordoñez</span>
+        </h1>
+        <h2>
+          Analista y Desarrollador de Software | En busca de nuevos retos
+          profesionales
+        </h2>
+        <p>
+          Creando soluciones innovadoras con código limpio, eficiente y
+          enfocado en resultados.
+        </p>
+        <div class="hero-buttons">
+          <a href="#contacto" class="btn btn-secondary">Contactar</a>
+          <a href="./Hoja_de_vida_Cristian_Camilo_ipia.pdf" download="Hoja_de_vida_Cristian_ipia.pdf"
+            class="btn btn-primary">
+            <i class="fa fa-download"></i> Descargar CV
+          </a>
         </div>
       </div>
-    </nav>
+    </div>
+  </section>
 
-    <!-- Sección Hero -->
-    <section id="inicio" class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <h1>
-            Hola, soy <span class="highlight">Cristian Camilo Ordoñez</span>
-          </h1>
-          <h2>Aprendiz en Analista y Desarrollador de Software En busca de una empresa que me quiera patrocinar en mi Camino laboral</h2>
-          <p>Creando soluciones innovadoras con código limpio y eficiente</p>
-          <div class="hero-buttons">
-            <a href="#contacto" class="btn btn-secondary">Contactar</a>
-            <a href="./-Cristian Camilo Ordoñez Ipia.pdf" download="Hoja_de_vida_Cristian_ipia.pdf" class="btn btn-primary">
-              <i class="fa fa-download"></i> Descargar CV
-            </a>
+  <section></section>
+
+  <!-- Sobre Mí -->
+  <section id="sobre-mi" class="sobre-mi">
+    <div class="container">
+      <h2 class="section-title">Sobre Mí</h2>
+
+      <div class="sobre-mi-content">
+        <div class="sobre-mi-imagen">
+          <img src="img/image.png" alt="Foto de perfil" />
+        </div>
+
+        <div class="sobre-mi-texto">
+          <h3>Analista y Desarrollador de Software</h3>
+          <p>
+            Tecnólogo con experiencia práctica en desarrollo web, gestión de bases de datos relacionales y metodologías
+            ágiles. Me destaco por mi pensamiento lógico, capacidad analítica y rápida adaptación para resolver
+            problemas en equipo.
+          </p>
+          <p>
+            Me apasiona crear soluciones eficientes utilizando herramientas como React, Tailwind CSS y PostgreSQL. Busco
+            aportar mi experiencia en el análisis de requerimientos y el desarrollo de software para impulsar el éxito
+            de proyectos tecnológicos, mientras continúo mi evolución profesional.
+          </p>
+        </div>
+
+        <div class="datos-personales">
+          <div class="dato">
+            <strong>Ubicación:</strong> Piendamó, Cauca - Colombia
+          </div>
+          <div class="dato">
+            <strong>Disponibilidad:</strong> Tiempo completo
           </div>
         </div>
       </div>
-    </section>
+    </div>
+    </div>
+  </section>
 
-    <!-- Sobre Mí -->
-    <section id="sobre-mi" class="sobre-mi">
-      <div class="container">
-        <h2 class="section-title">Sobre Mí</h2>
+<section id="habilidades" class="habilidades">
+  <div class="container">
+    <h2 class="section-title">Habilidades Técnicas</h2>
 
-        <div class="sobre-mi-content">
-          <div class="sobre-mi-imagen">
-            <img src="img/image.png" alt="Foto de perfil" />
+    <div class="habilidades-grid">
+      <!-- 1. Frontend -->
+      <div class="habilidad-card">
+        <div class="icono">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        </div>
+        <h3>Frontend</h3>
+        <div class="tags-container">
+          <span class="tag"><img src="https://api.iconify.design/devicon:html5.svg" alt="HTML5" class="tag-icon"> HTML5 & CSS3</span>
+          <span class="tag"><img src="https://api.iconify.design/devicon:javascript.svg" alt="JavaScript" class="tag-icon"> JavaScript</span>
+          <span class="tag"><img src="https://api.iconify.design/devicon:react.svg" alt="React" class="tag-icon"> React.js</span>
+          <span class="tag"><img src="https://api.iconify.design/devicon:tailwindcss.svg" alt="Tailwind" class="tag-icon"> Tailwind CSS</span>
+          <span class="tag"><img src="https://api.iconify.design/devicon:figma.svg" alt="Figma" class="tag-icon"> Figma</span>
+        </div>
+      </div>
+
+      <!-- 2. Backend & Bases de Datos -->
+      <div class="habilidad-card">
+        <div class="icono">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+        </div>
+        <h3>Backend & Bases de Datos</h3>
+        <div class="tags-container">
+          <span class="tag"><img src="https://api.iconify.design/devicon:nodejs.svg" alt="Node.js" class="tag-icon"> Node.js & Express</span>
+          <span class="tag"><img src="https://api.iconify.design/devicon:python.svg" alt="Python" class="tag-icon"> Python</span>
+          <span class="tag"><img src="https://api.iconify.design/devicon:postgresql.svg" alt="PostgreSQL" class="tag-icon"> PostgreSQL & MySQL</span>
+          <span class="tag"><img src="https://api.iconify.design/devicon:mongodb.svg" alt="MongoDB" class="tag-icon"> MongoDB & Firebase</span>
+          <span class="tag"><img src="https://api.iconify.design/devicon:fastapi.svg" alt="REST API" class="tag-icon"> APIs REST</span>
+        </div>
+      </div>
+
+      <!-- 3. Cloud & Technical Support -->
+      <div class="habilidad-card">
+        <div class="icono">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19 19 20.5l3-3"></path><path d="M19 13.5a6.5 6.5 0 0 0-6.5-6.5h-.8A7 7 0 1 0 3 13.25"></path></svg>
+        </div>
+        <h3>Cloud & Technical Support</h3>
+        <div class="tags-container">
+          <span class="tag"><img src="https://api.iconify.design/logos:aws.svg" alt="AWS Console" class="tag-icon"> AWS Console</span>
+          <span class="tag"><img src="https://api.iconify.design/logos:aws-ec2.svg" alt="Amazon EC2" class="tag-icon"> Amazon EC2</span>
+          <span class="tag"><img src="https://api.iconify.design/devicon:bash.svg" alt="Systems Manager / Terminal" class="tag-icon"> Systems Manager / SSH</span>
+          <span class="tag"><img src="https://api.iconify.design/devicon:docker.svg" alt="Docker" class="tag-icon"> Docker</span>
+          <span class="tag"><img src="https://api.iconify.design/lucide:terminal.svg" alt="Troubleshooting" class="tag-icon"> Troubleshooting & Logs</span>
+        </div>
+      </div>
+
+      <!-- 4. Herramientas & Mobile -->
+      <div class="habilidad-card">
+        <div class="icono">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+        </div>
+        <h3>Herramientas & Mobile</h3>
+        <div class="tags-container">
+          <span class="tag"><img src="https://api.iconify.design/devicon:git.svg" alt="Git" class="tag-icon"> Git & GitHub</span>
+          <span class="tag"><img src="https://api.iconify.design/devicon:androidstudio.svg" alt="Android Studio" class="tag-icon"> Android Studio</span>
+          <span class="tag"><img src="https://api.iconify.design/devicon:postman.svg" alt="Postman" class="tag-icon"> Postman</span>
+          <span class="tag"><img src="https://api.iconify.design/logos:microsoft-power-bi.svg" alt="Power BI" class="tag-icon"> Power BI</span>
+          <span class="tag"><img src="https://api.iconify.design/devicon:vscode.svg" alt="VS Code" class="tag-icon"> VS Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="contacto">
+    <div class="container">
+      <h2 class="section-title">Contáctame</h2>
+      <div class="contacto-content">
+        <div class="contacto-info">
+          <h3>¿Hablamos?</h3>
+          <p>
+            Estoy disponible para nuevos proyectos y oportunidades. No dudes
+            en contactarme.
+          </p>
+
+          <div class="info-item">
+            <strong>📍 Ubicación:</strong>
+            <p>Piendamó, Cauca - Colombia</p>
           </div>
-
-          <div class="sobre-mi-texto">
-            <h3>Aprendiz en Análisis y Desarrollo de Software</h3>
-            <p>
-              con conocimientos en desarrollo web, análisis de datos y metodologías ágiles. Me caracterizo por mi pensamiento lógico, aprendizaje rápido y capacidad para trabajar en equipo.
-            </p>
-            <p>
-              Apasionado por el desarrollo de soluciones tecnológicas eficientes, con interés en áreas como frontend, análisis de requerimientos, bases de datos y automatización de procesos. Busco una oportunidad para aplicar mis conocimientos y seguir creciendo profesionalmente en el sector tecnológico.
-            </p>
-
-            <div class="datos-personales">
-              <div class="dato"><strong>Ubicación:</strong> Piendamó, Cauca - Colombia</div>
-              <div class="dato"><strong>Disponibilidad:</strong> Tiempo completo</div>
-            </div>
+          <div class="redes-sociales">
+            <a href="https://github.com/27cris" class="red-social">GitHub</a>
+            <a href="https://www.linkedin.com/in/cristian-camilo-ordo%C3%B1ez-ipia-80bb5b362/"
+              class="red-social">LinkedIn</a>
+            <a href="mailto:ordonezipiac@gmail.com?subject=consulta&body=hola,%20quisiera%20más&20informacion."
+              class="red-social">Gmail</a>
+            <a href="https://wa.me/573508669446" class="red-social">WhatsApp</a>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Habilidades -->
-    <section id="habilidades" class="habilidades">
-      <div class="container">
-        <h2 class="section-title">Habilidades Técnicas</h2>
+  <!-- Bootstrap JS Bundle (incluye Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-        <div class="habilidades-grid">
-          <!-- Frontend -->
-          <div class="habilidad-card">
-            <div class="icono">💻</div>
-            <h3>Frontend</h3>
-            <ul>
-              <li>HTML5 & CSS3</li>
-              <li>JavaScript</li>
-              <li>React.js</li>
-              <li>Tailwind CSS</li>
-              <li>Figma (Diseño UI/UX)</li>
-            </ul>
-          </div>
+  
+</body>
 
-          <!-- Backend -->
-          <div class="habilidad-card">
-            <div class="icono">⚙️</div>
-            <h3>Backend</h3>
-            <ul>
-              <li>Node.js</li>
-              <li>APIs REST</li>
-              <li>Postman</li>
-            </ul>
-          </div>
-
-          <!-- Bases de Datos -->
-          <div class="habilidad-card">
-            <div class="icono">🗄️</div>
-            <h3>Bases de Datos</h3>
-            <ul>
-              <li>MySQL</li>
-              <li>PostgreSQL</li>
-              <li>MongoDB</li>
-              <li>Firebase</li>
-              <li>Power BI (Análisis de datos)</li>
-            </ul>
-          </div>
-
-          <!-- Herramientas y Mobile -->
-          <div class="habilidad-card">
-            <div class="icono">🛠️</div>
-            <h3>Herramientas & Mobile</h3>
-            <ul>
-              <li>Android Studio</li>
-              <li>Git & GitHub</li>
-              <li>Docker</li>
-              <li>VS Code</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contacto -->
-    <section id="contacto" class="contacto">
-      <div class="container">
-        <h2 class="section-title">Contáctame</h2>
-        <div class="contacto-content">
-          <div class="contacto-info">
-            <h3>¿Hablamos?</h3>
-            <p>
-              Estoy disponible para nuevos proyectos y oportunidades. No dudes en contactarme.
-            </p>
-            
-            <div class="info-item">
-              <strong>📍 Ubicación:</strong>
-              <p>Popayan, cauca, colombia</p>
-            </div>
-            <div class="redes-sociales">
-              <a href="https://github.com/27cris" class="red-social">GitHub</a>
-              <a href="https://www.linkedin.com/in/cristian-camilo-ordo%C3%B1ez-ipia-80bb5b362/" class="red-social">LinkedIn</a>
-              <a href="mailto:ordonezipiac@gmail.com?subject=consulta&body=hola,%20quisiera%20más&20informacion." class="red-social">Gmail</a>
-              <a href="https://wa.me/573508669446" class="red-social">WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bootstrap JS Bundle (incluye Popper) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  </body>
 </html>
